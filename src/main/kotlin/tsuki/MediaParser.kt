@@ -81,6 +81,22 @@ public interface MediaParser : Interceptor {
 	 */
 	public suspend fun getPageUrl(page: MediaPage): String = page.url
 
+	/**
+	 * Parse subtitle tracks for the specified video source.
+	 *
+	 * By default returns the tracks already attached to [VideoSource.subtitles].
+	 * Parsers that resolve subtitles lazily can override this.
+	 */
+	public suspend fun getVideoSubtitles(source: VideoSource): List<SubtitleTrack> = source.subtitles
+
+	/**
+	 * Parse subtitle tracks for the specified page.
+	 *
+	 * By default returns the tracks already attached to [MediaPage.subtitles].
+	 * Parsers that resolve subtitles lazily can override this.
+	 */
+	public suspend fun getSubtitles(page: MediaPage): List<SubtitleTrack> = page.subtitles
+
 	public suspend fun getFilterOptions(): MediaListFilterOptions
 
 	/**

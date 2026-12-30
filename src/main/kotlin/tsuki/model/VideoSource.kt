@@ -22,4 +22,8 @@ public data class VideoSource(
 	 */
 	@JvmField public val thumbnail: String? = null,
 	@JvmField public val source: MediaSource,
+	/**
+	 * Subtitle tracks offered for this video source.
+	 */
+	@JvmField public val subtitles: List<SubtitleTrack> = emptyList(),
 )

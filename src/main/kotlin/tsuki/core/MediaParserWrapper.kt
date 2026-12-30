@@ -46,6 +46,14 @@ public class MediaParserWrapper(
 
 	override suspend fun getVideoUrl(page: VideoSource): String = delegate.getVideoUrl(page)
 
+	override suspend fun getVideoSubtitles(source: VideoSource): List<SubtitleTrack> = delegate.getVideoSubtitles(source)
+
+	override suspend fun getPages(episode: Episode): List<MediaPage> = delegate.getPages(episode)
+
+	override suspend fun getPageUrl(page: MediaPage): String = delegate.getPageUrl(page)
+
+	override suspend fun getSubtitles(page: MediaPage): List<SubtitleTrack> = delegate.getSubtitles(page)
+
 	override suspend fun getFilterOptions(): MediaListFilterOptions = delegate.getFilterOptions()
 
 	override suspend fun getFavicons(): Favicons = delegate.getFavicons()

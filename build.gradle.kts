@@ -6,10 +6,10 @@ plugins {
 }
 
 group = "com.github.UsagiApp"
-version = "1.0.0"
+version = "1.0.3"
 
 kotlin {
-    jvmToolchain(11)
+    jvmToolchain(17)
 }
 
 tasks.jar {
