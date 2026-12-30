@@ -62,14 +62,22 @@ public data class Media(
 	 */
 	@JvmField public val description: String? = null,
 	/**
-	 * List of chapters
+	 * List of episodes
 	 */
-	@JvmField public val chapters: List<Episode>? = null,
+	@JvmField public val episodes: List<Episode>? = null,
 	/**
 	 * Media source
 	 */
 	@JvmField public val source: MediaSource,
+	/**
+	 * Target demographics, may be empty
+	 */
+	@JvmField public val demographics: Set<Demographic> = emptySet(),
 ) {
+
+	/** Alias kept for compatibility with the former chapters naming. */
+	public val chapters: List<Episode>?
+		get() = episodes
 
 	@Deprecated("Use other constructor")
 	public constructor(
@@ -151,7 +159,7 @@ public data class Media(
 		authors = setOfNotNull(author),
 		largeCoverUrl = largeCoverUrl?.nullIfEmpty(),
 		description = description?.nullIfEmpty(),
-		chapters = chapters,
+		episodes = chapters,
 		source = source,
 	)
 
@@ -181,20 +189,20 @@ public data class Media(
 		get() = contentRating == ContentRating.ADULT
 
 	public fun getEpisodes(dub: String?): List<Episode> {
-		return chapters?.filter { x -> x.dub == dub }.orEmpty()
+		return episodes?.filter { x -> x.dub == dub }.orEmpty()
 	}
 
-	public fun findEpisodeById(id: Long): Episode? = chapters?.findById(id)
+	public fun findEpisodeById(id: Long): Episode? = episodes?.findById(id)
 
 	public fun requireEpisodeById(id: Long): Episode = findEpisodeById(id)
 		?: throw NoSuchElementException("Episode with id $id not found")
 
 	public fun getSeasons(): Map<String?, Int> {
-		if (chapters.isNullOrEmpty()) {
+		if (episodes.isNullOrEmpty()) {
 			return emptyMap()
 		}
 		val result = ArrayMap<String?, Int>()
-		chapters.forEach {
+		episodes.forEach {
 			val key = it.dub
 			result[key] = result.getOrDefault(key, 0) + 1
 		}

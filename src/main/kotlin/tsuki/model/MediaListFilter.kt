@@ -11,6 +11,7 @@ public data class MediaListFilter(
 	@JvmField val states: Set<MediaState> = emptySet(),
 	@JvmField val contentRating: Set<ContentRating> = emptySet(),
 	@JvmField val types: Set<ContentType> = emptySet(),
+	@JvmField val demographics: Set<Demographic> = emptySet(),
 	@JvmField val year: Int = YEAR_UNKNOWN,
 	@JvmField val yearFrom: Int = YEAR_UNKNOWN,
 	@JvmField val yearTo: Int = YEAR_UNKNOWN,
@@ -28,6 +29,7 @@ public data class MediaListFilter(
 		yearFrom == YEAR_UNKNOWN &&
 		yearTo == YEAR_UNKNOWN &&
 		types.isEmpty() &&
+		demographics.isEmpty() &&
 		author.isNullOrEmpty() &&
 		rawFilter == null
 
@@ -52,6 +54,7 @@ public data class MediaListFilter(
 		private val states: MutableSet<MediaState> = mutableSetOf()
 		private val contentRating: MutableSet<ContentRating> = mutableSetOf()
 		private val types: MutableSet<ContentType> = mutableSetOf()
+		private val demographics: MutableSet<Demographic> = mutableSetOf()
 		private var year: Int = YEAR_UNKNOWN
 		private var yearFrom: Int = YEAR_UNKNOWN
 		private var yearTo: Int = YEAR_UNKNOWN
@@ -73,6 +76,8 @@ public data class MediaListFilter(
 
 		fun addType(type: ContentType): Builder = apply { types.add(type) }
 		fun addTypes(types: Collection<ContentType>): Builder = apply { this.types.addAll(types) }
+		fun addDemographic(demographic: Demographic): Builder = apply { demographics.add(demographic) }
+		fun addDemographics(demographics: Collection<Demographic>): Builder = apply { this.demographics.addAll(demographics) }
 
 		fun year(year: Int): Builder = apply { this.year = year }
 		fun yearFrom(year: Int): Builder = apply { this.yearFrom = year }
@@ -82,7 +87,7 @@ public data class MediaListFilter(
 
 		fun build(): MediaListFilter = MediaListFilter(
 			query, tags, tagsExclude, locale, originalLocale, states,
-			contentRating, types, year, yearFrom, yearTo,
+			contentRating, types, demographics, year, yearFrom, yearTo,
 			author, rawFilter
 		)
 	}

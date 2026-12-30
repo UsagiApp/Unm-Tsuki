@@ -66,6 +66,21 @@ public interface MediaParser : Interceptor {
 	 */
 	public suspend fun getVideoUrl(source: VideoSource): String
 
+	/**
+	 * Parse pages list for specified episode.
+	 *
+	 * Video-only parsers may keep the default empty implementation.
+	 * @see MediaPage for details
+	 */
+	public suspend fun getPages(episode: Episode): List<MediaPage> = emptyList()
+
+	/**
+	 * Fetch direct link to the page image.
+	 *
+	 * By default [MediaPage.url] is already a direct link.
+	 */
+	public suspend fun getPageUrl(page: MediaPage): String = page.url
+
 	public suspend fun getFilterOptions(): MediaListFilterOptions
 
 	/**

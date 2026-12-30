@@ -19,7 +19,7 @@ public data class Episode(
 	/**
 	 * Season number starting from 1, 0 if unknown
 	 */
-	@JvmField public val season: Int,
+	@JvmField public val season: Int = 0,
 	/**
 	 * Relative url to episode (**without** a domain) or any other uri.
 	 * Used principally in parsers
@@ -28,7 +28,7 @@ public data class Episode(
 	/**
 	 * User-readable name of fansub (fansubbing group) or null if unknown
 	 */
-	@JvmField public val fansub: String?,
+	@JvmField public val fansub: String? = null,
 	/**
 	 * Episode upload date in milliseconds
 	 */
@@ -41,8 +41,21 @@ public data class Episode(
 	 * User-readable name of dub.
 	 * A dub is a group of episodes that overlap (e.g. different languages)
 	 */
-	@JvmField public val dub: String?,
+	@JvmField public val dub: String? = null,
 	@JvmField public val source: MediaSource,
+	/**
+	 * Volume (season group) number, 0 if unknown. Kept for compatibility
+	 * with chapter-based downstream code.
+	 */
+	@JvmField public val volume: Int = 0,
+	/**
+	 * Scanlator/fansub group name, kept for compatibility.
+	 */
+	@JvmField public val scanlator: String? = null,
+	/**
+	 * Branch (translation variant) name, kept for compatibility.
+	 */
+	@JvmField public val branch: String? = null,
 ) {
 
 	@Deprecated("Use title instead", ReplaceWith("title"))
@@ -62,6 +75,12 @@ public data class Episode(
 
 	public fun seasonString(): String? = if (season > 0) {
 		season.toString()
+	} else {
+		null
+	}
+
+	public fun volumeString(): String? = if (volume > 0) {
+		volume.toString()
 	} else {
 		null
 	}

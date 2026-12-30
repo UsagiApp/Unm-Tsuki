@@ -32,6 +32,11 @@ public data class MediaListFilterOptions @InternalParsersApi constructor(
 	public val availableContentTypes: Set<ContentType> = emptySet(),
 
 	/**
+	 * Supported [Demographic] variants for filtering. May be empty.
+	 */
+	public val availableDemographics: Set<Demographic> = emptySet(),
+
+	/**
 	 * Supported content locales for multilingual sources
 	 */
 	public val availableLocales: Set<Locale> = emptySet(),

@@ -42,7 +42,7 @@ public class LinkResolver(
 			authors = emptySet(),
 			largeCoverUrl = null,
 			description = null,
-			chapters = null,
+			episodes = null,
 			source = parser.source,
 		),
 	)
@@ -50,7 +50,7 @@ public class LinkResolver(
 	private suspend fun resolveBySeed(parser: MediaParser, s: Media): Media? {
 		val seed = parser.getDetails(s)
 		if (!parser.filterCapabilities.isSearchSupported) {
-			return seed.takeUnless { it.chapters.isNullOrEmpty() }
+			return seed.takeUnless { it.episodes.isNullOrEmpty() }
 		}
 		val query = when {
 			seed.title != STUB_TITLE && seed.title.isNotEmpty() -> seed.title
@@ -69,7 +69,7 @@ public class LinkResolver(
 			parser.getDetails(resolved)
 		}.getOrElse {
 			resolved.copy(
-				chapters = seed.chapters ?: resolved.chapters,
+				episodes = seed.episodes ?: resolved.episodes,
 				description = seed.description ?: resolved.description,
 				authors = seed.authors.ifEmpty { resolved.authors },
 				tags = seed.tags + resolved.tags,
