@@ -56,10 +56,27 @@ public interface MediaParser : Interceptor {
 	public suspend fun getDetails(media: Media): Media
 
 	/**
+	 * List video servers available for the specified episode.
+	 *
+	 * Parsers whose episodes cannot be served by different servers keep the
+	 * default empty list.
+	 */
+	public suspend fun getVideoServers(episode: Episode): List<VideoServer> = emptyList()
+
+	/**
 	 * Parse video sources list for specified episode.
 	 * @see VideoSource for details
 	 */
 	public suspend fun getVideoSources(episode: Episode): List<VideoSource>
+
+	/**
+	 * Parse video sources list for [episode] using the selected [serverId].
+	 *
+	 * The [serverId] comes from [getVideoServers] (or is null for the parser's
+	 * default). Parsers without server selection ignore the argument.
+	 */
+	public suspend fun getVideoSources(episode: Episode, serverId: String?): List<VideoSource> =
+		getVideoSources(episode)
 
 	/**
 	 * Fetch direct link to the video source.
@@ -73,6 +90,13 @@ public interface MediaParser : Interceptor {
 	 * @see MediaPage for details
 	 */
 	public suspend fun getPages(episode: Episode): List<MediaPage> = emptyList()
+
+	/**
+	 * Parse pages list for [episode] using the selected [serverId].
+	 *
+	 * By default server selection is ignored and [getPages] is used.
+	 */
+	public suspend fun getPages(episode: Episode, serverId: String?): List<MediaPage> = getPages(episode)
 
 	/**
 	 * Fetch direct link to the page image.

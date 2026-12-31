@@ -42,13 +42,21 @@ public class MediaParserWrapper(
 
 	override suspend fun getDetails(media: Media): Media = delegate.getDetails(media)
 
+	override suspend fun getVideoServers(episode: Episode): List<VideoServer> = delegate.getVideoServers(episode)
+
 	override suspend fun getVideoSources(episode: Episode): List<VideoSource> = delegate.getVideoSources(episode)
+
+	override suspend fun getVideoSources(episode: Episode, serverId: String?): List<VideoSource> =
+		delegate.getVideoSources(episode, serverId)
 
 	override suspend fun getVideoUrl(page: VideoSource): String = delegate.getVideoUrl(page)
 
 	override suspend fun getVideoSubtitles(source: VideoSource): List<SubtitleTrack> = delegate.getVideoSubtitles(source)
 
 	override suspend fun getPages(episode: Episode): List<MediaPage> = delegate.getPages(episode)
+
+	override suspend fun getPages(episode: Episode, serverId: String?): List<MediaPage> =
+		delegate.getPages(episode, serverId)
 
 	override suspend fun getPageUrl(page: MediaPage): String = delegate.getPageUrl(page)
 
