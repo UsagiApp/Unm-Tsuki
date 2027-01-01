@@ -38,7 +38,7 @@ public abstract class FlexibleMediaParser @InternalParsersApi constructor(
 		get() = searchQueryCapabilities.toMediaListFilterCapabilities()
 
 	protected val sourceContentRating: ContentRating?
-		get() = if (source.contentType == ContentType.HENTAI) {
+		get() = if (source.contentType == ContentType.HENTAI || source.contentType == ContentType.ADULT_MOVIE) {
 			ContentRating.ADULT
 		} else {
 			null

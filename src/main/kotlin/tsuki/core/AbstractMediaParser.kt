@@ -37,13 +37,14 @@ public abstract class AbstractMediaParser @InternalParsersApi constructor(
 		get() = if (source.locale.isEmpty()) Locale.ROOT else Locale(source.locale)
 
 	protected val sourceContentRating: ContentRating?
-		get() = if (source.contentType == ContentType.HENTAI) {
+		get() = if (source.contentType == ContentType.HENTAI || source.contentType == ContentType.ADULT_MOVIE) {
 			ContentRating.ADULT
 		} else {
 			null
 		}
 
-	protected val isNsfwSource: Boolean = source.contentType == ContentType.HENTAI
+	protected val isNsfwSource: Boolean =
+		source.contentType == ContentType.HENTAI || source.contentType == ContentType.ADULT_MOVIE
 
 	protected open val userAgentKey: ConfigKey.UserAgent = ConfigKey.UserAgent(context.getDefaultUserAgent())
 

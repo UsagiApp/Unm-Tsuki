@@ -14,6 +14,11 @@ public enum class ContentType {
 	HENTAI,
 
 	/**
+	 * Adult live-action content.
+	 */
+	ADULT_MOVIE,
+
+	/**
 	 * Western animation
 	 */
 	OVA,
