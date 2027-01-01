@@ -1,6 +1,9 @@
 name: Publish to GitHub Packages
 
 on:
+  push:
+    tags:
+      - '1.*'
   release:
     types: [published]
 

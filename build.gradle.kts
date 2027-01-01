@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.github.UsagiApp"
-version = "1.1.0"
+version = System.getenv("LIB_VERSION") ?: "1.1.1"
 
 kotlin {
     jvmToolchain(17)
