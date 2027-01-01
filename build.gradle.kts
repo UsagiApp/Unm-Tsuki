@@ -57,7 +57,7 @@ publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
-            artifactId = "Unm-Tsuki"
+            artifactId = "unm-tsuki"
         }
     }
     repositories {
